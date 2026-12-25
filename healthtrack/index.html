@@ -14,14 +14,19 @@
 const APP="https://claude.ai/artifact/YFJmuGofBtBNsZ9zkmVGc4";
 // Opened from the installed icon: show the logo, fade it out, then open the app
 const SHOW=2000,FADE=600,INSTALLED=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
-if(INSTALLED)document.documentElement.className="splash";
+if(INSTALLED){
+  document.documentElement.className="splash";
+  // The phone centers its own logo on the whole glass; this page has a bar above it and another below. Move down by half the difference.
+  const bars=screen.height-innerHeight,nav=48;
+  if(bars>=60&&bars<=110)document.documentElement.style.setProperty("--dy",(nav-(bars-nav))/2+"px");
+}
 </script>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#0b1726;color:#e9f1fa;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px}
 main{max-width:340px}img{width:128px;height:128px;border-radius:50%}h1{font-size:32px;margin:16px 0 4px}p{margin:0 0 20px;color:#a9bbd0}
 button{width:100%;min-height:52px;border:0;border-radius:14px;background:#ffd84d;color:#10223a;font:600 18px system-ui,sans-serif}[hidden]{display:none}
 /* Opening screen: same shape, size and place as the phone's own, so the two look like one */
-.splash main{position:fixed;left:50%;top:50%;width:160px;height:160px;margin:-80px 0 0 -80px;transition:opacity .6s ease-in}
+.splash main{position:fixed;left:50%;top:50%;width:160px;height:160px;margin:calc(-80px + var(--dy,0px)) 0 0 -80px;transition:opacity .6s ease-in}
 .splash img{display:block;width:160px;height:160px;border-radius:0}.splash #msg{display:none}
 .splash h1,.splash button{position:absolute;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap}
 .splash h1{top:180px;animation:in .5s ease-out both}.splash button{top:244px;width:240px}
