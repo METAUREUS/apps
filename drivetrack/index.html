@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>DriveTrack</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1726">
+<link rel="preconnect" href="https://claude.ai">
+<link rel="preload" as="image" href="splash-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-round-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="DriveTrack">
+<script>
+const APP="https://claude.ai/artifact/G9ZPCvcHnhRDkqb6Lsxft5";
+// Opened from the installed icon: show the logo, fade it out, then open the app
+const SHOW=2000,FADE=600,INSTALLED=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+if(INSTALLED){
+  document.documentElement.className="splash";
+  // The phone centers its own logo on the whole glass; this page has a bar above it and another below. Move down by half the difference.
+  const bars=screen.height-innerHeight,nav=48;
+  if(bars>=60&&bars<=110)document.documentElement.style.setProperty("--dy",(nav-(bars-nav))/2+"px");
+}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#0b1726;color:#e9f1fa;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px}
+main{max-width:340px}img{width:128px;height:128px;border-radius:50%}h1{font-size:32px;margin:16px 0 4px}p{margin:0 0 20px;color:#a9bbd0}
+button{width:100%;min-height:52px;border:0;border-radius:14px;background:#ffd84d;color:#10223a;font:600 18px system-ui,sans-serif}[hidden]{display:none}
+/* Opening screen: same shape, size and place as the phone's own, so the two look like one */
+.splash main{position:fixed;left:50%;top:50%;width:160px;height:160px;margin:calc(-80px + var(--dy,0px)) 0 0 -80px;transition:opacity .6s ease-in}
+.splash img{display:block;width:160px;height:160px;border-radius:0}.splash #msg{display:none}
+.splash h1,.splash button{position:absolute;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap}
+.splash h1{top:180px;animation:in .5s ease-out both}.splash button{top:244px;width:240px}
+.splash.out main{opacity:0}@keyframes in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.splash main{transition:none}.splash h1{animation:none}}
+</style></head><body><main>
+<img id="logo" src="icon-round-512.png" alt="">
+<h1>DriveTrack</h1>
+<p id="msg">Add DriveTrack to your phone.</p>
+<button id="go" hidden>Install</button>
+</main><script>
+const msg=document.getElementById("msg"),go=document.getElementById("go");let ask;
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+if(INSTALLED){
+  document.getElementById("logo").src="splash-512.png";
+  const root=document.documentElement,open=()=>{root.classList.add("out");setTimeout(()=>location.replace(APP),FADE)};
+  setTimeout(open,SHOW);
+  // Back here after closing the app: show the logo with a button, not an empty screen
+  let left=false;const back=()=>{if(document.hidden){left=true;return}if(left&&root.classList.contains("out")){root.classList.remove("out");go.textContent="Open DriveTrack";go.hidden=false;go.onclick=()=>location.replace(APP)}};
+  document.addEventListener("visibilitychange",back);addEventListener("pageshow",e=>{if(e.persisted){left=true;back()}});
+}else if(/iPhone|iPad/.test(navigator.userAgent))msg.textContent="In Safari, tap Share, then Add to Home Screen.";
+else setTimeout(()=>{if(!ask)msg.textContent="Tap the three dots at the top, then Install."},4000);
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;go.hidden=false;msg.textContent="Add DriveTrack to your phone."});
+if(!INSTALLED)go.onclick=async()=>{ask.prompt();const r=await ask.userChoice;if(r.outcome==="accepted")go.hidden=true};
+addEventListener("appinstalled",()=>{go.hidden=true;msg.textContent="Installed. Look for DriveTrack on your phone."});
+</script></body></html>
