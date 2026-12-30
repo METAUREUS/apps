@@ -3,12 +3,12 @@
 <title>HealthTrack</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b1726">
+<meta name="theme-color" content="#001b1c">
 <link rel="preconnect" href="https://claude.ai">
-<link rel="preload" as="image" href="splash-512.png">
+<link rel="preload" as="image" href="splash-512.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-round-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-round-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-192.png?v=2">
 <meta name="apple-mobile-web-app-title" content="HealthTrack">
 <script>
 const APP="https://claude.ai/artifact/YFJmuGofBtBNsZ9zkmVGc4";
@@ -22,9 +22,9 @@ if(INSTALLED){
 }
 </script>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#0b1726;color:#e9f1fa;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px}
-main{max-width:340px}img{width:128px;height:128px;border-radius:50%}h1{font-size:32px;margin:16px 0 4px}p{margin:0 0 20px;color:#a9bbd0}
-button{width:100%;min-height:52px;border:0;border-radius:14px;background:#ffd84d;color:#10223a;font:600 18px system-ui,sans-serif}[hidden]{display:none}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#001b1c;color:#e5f3f3;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px}
+main{max-width:340px}img{width:128px;height:128px;border-radius:50%}h1{font-size:32px;margin:16px 0 4px}p{margin:0 0 20px;color:#9fc1c1}
+button{width:100%;min-height:52px;border:0;border-radius:14px;background:#ffd84d;color:#001b1c;font:600 18px system-ui,sans-serif}[hidden]{display:none}
 /* Opening screen: same shape, size and place as the phone's own, so the two look like one */
 .splash main{position:fixed;left:50%;top:50%;width:160px;height:160px;margin:calc(-80px + var(--dy,0px)) 0 0 -80px;transition:opacity .6s ease-in}
 .splash img{display:block;width:160px;height:160px;border-radius:0}.splash #msg{display:none}
@@ -33,7 +33,7 @@ button{width:100%;min-height:52px;border:0;border-radius:14px;background:#ffd84d
 .splash.out main{opacity:0}@keyframes in{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.splash main{transition:none}.splash h1{animation:none}}
 </style></head><body><main>
-<img id="logo" src="icon-round-512.png" alt="">
+<img id="logo" src="icon-round-512.png?v=2" alt="">
 <h1>HealthTrack</h1>
 <p id="msg">Add HealthTrack to your phone.</p>
 <button id="go" hidden>Install</button>
@@ -41,7 +41,7 @@ button{width:100%;min-height:52px;border:0;border-radius:14px;background:#ffd84d
 const msg=document.getElementById("msg"),go=document.getElementById("go");let ask;
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 if(INSTALLED){
-  document.getElementById("logo").src="splash-512.png";
+  document.getElementById("logo").src="splash-512.png?v=2";
   const root=document.documentElement,open=()=>{root.classList.add("out");setTimeout(()=>location.replace(APP),FADE)};
   setTimeout(open,SHOW);
   // Back here after closing the app: show the logo with a button, not an empty screen
