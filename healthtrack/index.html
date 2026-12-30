@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" style="background:#001b1c"><head><meta charset="utf-8">
 <title>HealthTrack</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="HealthTrack">
 <script>
 const APP="https://claude.ai/artifact/YFJmuGofBtBNsZ9zkmVGc4";
-// Opened from the installed icon: show the logo, fade it out, then open the app
-const SHOW=2000,FADE=600,INSTALLED=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+// Opened from the installed icon: a plain screen in the color of the app, no logo, and straight into the app
+const INSTALLED=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 if(INSTALLED){
-  document.documentElement.className="splash";
+  document.documentElement.className="splash out";
   // The phone centers its own logo on the whole glass; this page has a bar above it and another below. Move down by half the difference.
   const bars=screen.height-innerHeight,nav=48;
   if(bars>=60&&bars<=110)document.documentElement.style.setProperty("--dy",(nav-(bars-nav))/2+"px");
@@ -42,9 +42,9 @@ const msg=document.getElementById("msg"),go=document.getElementById("go");let as
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 if(INSTALLED){
   document.getElementById("logo").src="splash-512.png?v=2";
-  const root=document.documentElement,open=()=>{root.classList.add("out");setTimeout(()=>location.replace(APP),FADE)};
-  setTimeout(open,SHOW);
-  // Back here after closing the app: show the logo with a button, not an empty screen
+  const root=document.documentElement,open=()=>location.replace(APP);
+  open();
+  // Back here after closing the app: show the logo with a button, so the screen is not stuck empty
   let left=false;const back=()=>{if(document.hidden){left=true;return}if(left&&root.classList.contains("out")){root.classList.remove("out");go.textContent="Open HealthTrack";go.hidden=false;go.onclick=()=>location.replace(APP)}};
   document.addEventListener("visibilitychange",back);addEventListener("pageshow",e=>{if(e.persisted){left=true;back()}});
 }else if(/iPhone|iPad/.test(navigator.userAgent))msg.textContent="In Safari, tap Share, then Add to Home Screen.";
